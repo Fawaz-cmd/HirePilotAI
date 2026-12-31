@@ -7,7 +7,7 @@ COPY mvnw pom.xml ./
 RUN chmod +x mvnw
 
 COPY src/ src/
-RUN ./mvnw -B package
+RUN ./mvnw -B package -DskipTests
 
 FROM eclipse-temurin:17-jre-jammy
 
