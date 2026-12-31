@@ -1,0 +1,825 @@
+# HIREPILOT AI — MASTER PROJECT CONTEXT & HANDOFF
+
+**Project:** HirePilot AI  
+**Category:** AI-powered Career Readiness and Interview Preparation Platform  
+**Current stage:** Interview Module — Adaptive Interview Flow  
+**Development status:** Core resume functionality completed; interview backend substantially implemented; adaptive interview response fix implemented and unit-tested; live runtime verification pending.
+
+---
+
+## 1. Project Overview
+
+HirePilot AI is an AI-powered career preparation platform designed to help students and job seekers understand their technical skills, analyze their resumes, prepare for technical interviews, identify skill gaps, and track their career-readiness progress.
+
+The goal is to build a polished, practical, full-stack application that demonstrates frontend development, backend engineering, database design, AI integration, REST API development, and real-world software architecture.
+
+The platform should work as a career command center rather than just a resume analyzer or chatbot.
+
+### Main modules
+
+1. Resume Analyzer
+2. AI Interview Agent
+3. Skill Gap Analysis
+4. Personalized Career Roadmap
+5. Preparation Hub
+6. Progress Tracking
+
+### Locked product decisions
+
+- Support technical resumes and technical job roles initially.
+- The first uploaded resume becomes the user's baseline resume.
+- Store resume analysis in the database.
+- Future interviews should reuse the saved resume analysis.
+- Users should not need to upload the same resume before every interview.
+- Interview experience is chat-based only.
+- No voice interviews, video interviews, or animated interview avatars.
+- Questions should be tailored to the selected technical role.
+- The interview agent should consider resume information, target role, difficulty, previous answers, and performance.
+- Maintain the existing premium dashboard design.
+- Prioritize a working, demonstrable product over unnecessary advanced features.
+
+---
+
+## 2. Technology Stack
+
+### Frontend
+- HTML
+- CSS
+- Vanilla JavaScript
+- Responsive design
+- Dark/light theme
+- Fetch API for backend integration
+
+### Backend
+- Java 17
+- Spring Boot 4.1.1
+- Spring Web
+- Spring Data JPA
+- Hibernate
+- Maven
+- REST APIs
+
+### Database
+- MySQL
+- Database name: `hirepilot`
+
+### AI integrations
+- Gemini API: Resume analysis
+- Groq API: Interview question generation and answer evaluation
+
+### Development tools
+- VS Code
+- Git and GitHub
+- MySQL Workbench
+- Postman
+- Maven
+- Browser Live Server
+
+### Local development addresses
+- Backend: `http://localhost:8081`
+- Frontend: `http://localhost:5500`
+
+### API configuration
+
+Resume analysis:
+- Environment variable: `GEMINI_API_KEY`
+
+Interview AI:
+- Environment variable: `GROQ_API_KEY`
+- Optional: `GROQ_BASE_URL`
+- Optional: `GROQ_MODEL`
+- Current configured model: `openai/gpt-oss-120b`
+- Current base URL: `https://api.groq.com/openai/v1`
+
+Never expose API keys in source code, frontend code, logs, GitHub, or ChatGPT messages.
+
+---
+
+## 3. Project Folder Structure
+
+Project location:
+
+`C:\Users\fawaz\OneDrive\Desktop\HirePilotAI`
+
+Current known structure:
+
+```text
+HIREPILOTAI/
+│
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   └── ...
+│
+├── database/
+│   ├── interview_schema.sql
+│   └── ...
+│
+├── frontend/
+│   ├── css/
+│   ├── images/
+│   ├── js/
+│   ├── dashboard.html
+│   ├── dashboard.css
+│   ├── dashboard.js
+│   ├── login.html
+│   └── register.html
+│
+└── README.md
+```
+
+Do not assume additional files or features exist without checking the actual repository.
+
+---
+
+## 4. Completed Features
+
+### A. Authentication
+
+- Login and registration interfaces.
+- Backend authentication APIs.
+- Password hashing using BCrypt.
+- User session handling.
+- Login API successfully tested.
+- A previously tested login returned user ID 5.
+
+### B. Premium Dashboard
+
+- Responsive dashboard UI.
+- Dark/light theme toggle.
+- Theme preference saved using localStorage.
+- Mobile sidebar functionality.
+- Active navigation state.
+- Resume upload interaction.
+- Animated progress rings.
+- Reveal animations.
+- Next Best Action section.
+- Dashboard links to start an AI interview.
+
+### C. Resume Upload
+
+- PDF and DOCX upload support.
+- Maximum file size: 5 MB.
+- Drag-and-drop upload.
+- File validation.
+- Resume metadata stored in MySQL.
+- Uploaded resume files stored by the backend.
+
+### D. Resume Text Extraction
+
+- PDF text extraction using PDFBox.
+- DOCX text extraction using Apache POI.
+- Extracted text made available to the analysis service.
+
+### E. AI Resume Analysis
+
+- Gemini API integration.
+- Structured resume analysis.
+- Candidate overview.
+- Professional summary.
+- Technical skills.
+- Projects.
+- Education.
+- Certifications.
+- Strengths.
+- Skill gaps.
+- Recommended technical roles.
+- Resume readiness score.
+
+### F. Resume Analysis Persistence
+
+- Analysis saved in the `resume_analysis` table.
+- Database-first retrieval.
+- Existing analysis reused instead of calling Gemini repeatedly.
+- Latest resume API implemented:
+
+`GET /api/resumes/user/{userId}/latest`
+
+Other known resume endpoints:
+
+- `POST /api/resumes/upload`
+- `GET /api/resumes/{id}/text`
+- `GET /api/resumes/{id}/analyze`
+
+Previously tested:
+- Resume ID 13.
+- Readiness score displayed as 75%.
+- Existing resume APIs returned HTTP 200.
+- Resume analysis UI successfully displayed the stored analysis.
+
+---
+
+## 5. AI Interview Module — Architecture and Implementation
+
+This is the current major development area.
+
+### Interview database entities
+
+- InterviewSession.java
+- InterviewQuestion.java
+- InterviewAnswer.java
+- InterviewEvaluation.java
+
+### Repositories
+
+- InterviewSessionRepository.java
+- InterviewQuestionRepository.java
+- InterviewAnswerRepository.java
+- InterviewEvaluationRepository.java
+
+### DTOs
+
+- StartInterviewRequest.java
+- InterviewQuestionDTO.java
+- InterviewSessionDTO.java
+- InterviewSessionResponse.java
+- InterviewAnswerResponse.java
+
+### Database schema
+
+File:
+
+`database/interview_schema.sql`
+
+Tables:
+
+- `interview_sessions`
+- `interview_questions`
+- `interview_answers`
+- `interview_evaluations`
+
+Important database design details:
+
+- Interview sessions store a snapshot of resume analysis.
+- Questions belong to interview sessions.
+- Answers are associated with individual questions.
+- Evaluations are associated with answers.
+- Unique constraints prevent duplicate answers/evaluations.
+- Composite relationships maintain question/session consistency.
+- Hibernate schema mode is `validate`.
+
+### Interview APIs
+
+Start an interview:
+
+`POST /api/interviews`
+
+Retrieve a session:
+
+`GET /api/interviews/{sessionId}`
+
+Submit an answer:
+
+`POST /api/interviews/{sessionId}/questions/{questionId}/answers`
+
+Example start request:
+
+```json
+{
+  "userId": 4,
+  "resumeId": 13,
+  "targetRole": "Backend Java Developer",
+  "difficulty": "MEDIUM"
+}
+```
+
+Example answer request:
+
+```json
+{
+  "userId": 4,
+  "answerText": "Candidate answer",
+  "responseTimeSeconds": 90
+}
+```
+
+### Interview flow
+
+1. User selects a technical role.
+2. User selects an initial difficulty.
+3. Backend validates the user and selected resume.
+4. Backend retrieves the saved resume analysis.
+5. Backend stores a snapshot of the analysis in the interview session.
+6. Groq generates the first interview question.
+7. The question is saved in the database.
+8. User submits an answer.
+9. The answer is saved before AI evaluation.
+10. Groq evaluates the answer.
+11. Evaluation is persisted.
+12. The adaptive engine determines the next question and difficulty.
+13. The next question is generated and saved.
+14. The process repeats.
+15. The interview is completed after the configured question limit is reached.
+
+### Answer evaluation
+
+The AI evaluation returns structured information such as:
+
+- Overall score.
+- Technical correctness.
+- Depth of understanding.
+- Clarity.
+- Relevance.
+- Strengths.
+- Missing concepts.
+- Improvement suggestions.
+- Sample strong answer.
+- Evaluation status.
+
+Evaluation states include pending, processing, completed, and failed.
+
+Failed evaluations can be retried using the existing answer rather than creating duplicate answers.
+
+### Transaction and reliability design
+
+- Pending session is committed before AI generation.
+- External AI calls happen outside long-running database transactions.
+- AI-generated results are persisted in shorter transactions.
+- Failed AI operations retain retry information.
+- Pessimistic locking is used in relevant repository operations.
+- Duplicate question/answer generation is guarded against.
+
+---
+
+## 6. Gemini to Groq Migration
+
+Gemini interview question generation and evaluation repeatedly experienced timeouts and model availability/high-demand errors.
+
+A direct HTTP test also returned a 503 model high-demand response.
+
+Decision:
+
+- Keep Gemini for resume analysis.
+- Use Groq for interview question generation and evaluation.
+
+Groq integration was implemented in `InterviewAIService.java`.
+
+Current model:
+
+`openai/gpt-oss-120b`
+
+Integration uses Java HttpClient and the OpenAI-compatible chat completions endpoint.
+
+Implemented features:
+
+- Structured JSON responses.
+- JSON extraction and validation.
+- Bounded request timeouts.
+- HTTP status classification.
+- Handling of authentication, permission, missing model, rate limit, server error, and timeout failures.
+- API key read from environment variables.
+- No API key logging.
+
+### Verified Groq functionality
+
+The user independently tested:
+
+- Initial interview question generation.
+- Answer evaluation.
+- Structured evaluation response.
+
+Session 6 generated its first question successfully in approximately 5–10 seconds.
+
+The answer evaluation succeeded in approximately 4 seconds.
+
+One verified evaluation returned:
+
+- Score: 5/10.
+- Status: COMPLETED.
+
+Another later evaluation returned:
+
+- Score: 8/10.
+- Technical correctness: 9/10.
+- Clarity: 8/10.
+- Depth of understanding: 7/10.
+- Relevance: 9/10.
+- Status: COMPLETED.
+
+These tests confirmed that Groq question generation and evaluation worked before the latest adaptive-response fix.
+
+---
+
+## 7. Adaptive Interview Engine
+
+The interview is intended to adapt based on candidate performance.
+
+### Difficulty adjustment rules
+
+- Score >= 8: increase difficulty.
+- Score from 5 to below 8: maintain difficulty.
+- Score below 5: decrease difficulty.
+
+The system should use:
+
+- Resume analysis snapshot.
+- Selected technical role.
+- Current difficulty.
+- Previous questions.
+- Previous answers.
+- Previous scores.
+- Strengths.
+- Missing concepts.
+
+### Adaptive question generation
+
+- Generate the next question after a completed evaluation.
+- Avoid repeating previous questions.
+- Maintain question numbering.
+- Store parent-question relationships where applicable.
+- Persist the next question.
+- Prevent duplicate generation.
+- Support retries when generation fails.
+- Keep the session active while more questions remain.
+- Complete the interview only after the configured number of successfully evaluated answers.
+
+Configured default:
+
+`hirepilot.interview.question-limit=10`
+
+Environment override:
+
+`HIREPILOT_INTERVIEW_QUESTION_LIMIT=10`
+
+### Latest adaptive implementation
+
+Copilot initially implemented adaptive generation across:
+
+- InterviewAIService.java
+- InterviewService.java
+- InterviewController.java
+- InterviewSessionRepository.java
+- InterviewQuestionRepository.java
+- InterviewAnswerRepository.java
+- application.properties
+
+Initial Maven clean compilation succeeded.
+
+---
+
+## 8. Latest Issue and Copilot Fix — Important Checkpoint
+
+The latest verified interview session was:
+
+- Session ID: 7
+- User ID: 4
+- Resume ID: 13
+- Role: Backend Java Developer
+- Initial difficulty: MEDIUM
+- First question ID: 3
+
+The user submitted an answer about the Bill Pugh Singleton Design Pattern, Java class loading, and a shared HikariCP connection pool.
+
+The evaluation succeeded:
+
+- Answer ID: 3
+- Evaluation ID: 3
+- Score: 8.0
+- Status: COMPLETED
+
+However, the API response did not contain `nextQuestion`.
+
+### Root cause identified by Copilot
+
+The adaptive question generation was already being invoked and the generated question was being persisted.
+
+The problem was that `InterviewAnswerResponse` did not contain a `nextQuestion` field.
+
+Additionally, on retries, the code could find an already-generated next question and return early without attaching it to the response.
+
+### Copilot's latest fix
+
+Files changed:
+
+- InterviewService.java
+- InterviewAnswerResponse.java
+- InterviewAIService.java
+- InterviewServiceAdaptiveQuestionTest.java
+
+Changes:
+
+1. Added `nextQuestion` to `InterviewAnswerResponse`.
+2. Returned the persisted next question after successful adaptive generation.
+3. Returned an already-persisted next question during safe retries.
+4. Preserved the difficulty adjustment rules.
+5. Added contextual sanitized failure logging.
+6. Added credential redaction in AI error handling.
+7. Added four focused adaptive service-flow tests.
+
+### Latest test/build results
+
+- Four focused adaptive tests passed.
+- Fresh-output Maven compilation succeeded for all 38 main source files.
+- `mvnw clean compile` could not finish because Windows repeatedly failed to delete files under `target/classes`, apparently due to file locking.
+- Backend was stopped during troubleshooting.
+- No live HTTP runtime verification was completed after the latest fix.
+
+**Important: The latest fix is unit-tested and compiled, but the adaptive flow has not yet been confirmed through a live application/API test. Do not mark this feature fully verified.**
+
+---
+
+## 9. Immediate Next Step — Resume Live Testing
+
+First, restart the backend.
+
+Open the backend terminal:
+
+```powershell
+cd C:\Users\fawaz\OneDrive\Desktop\HirePilotAI\backend
+.\mvnw.cmd spring-boot:run
+```
+
+If Spring Boot starts successfully, create a fresh interview session.
+
+Do not reuse session 7 because its first answer has already been submitted.
+
+Example request:
+
+`POST http://localhost:8081/api/interviews`
+
+```json
+{
+  "userId": 4,
+  "resumeId": 13,
+  "targetRole": "Backend Java Developer",
+  "difficulty": "MEDIUM"
+}
+```
+
+Use the returned session ID and question ID to submit an answer.
+
+Example:
+
+`POST http://localhost:8081/api/interviews/{sessionId}/questions/{questionId}/answers`
+
+```json
+{
+  "userId": 4,
+  "answerText": "I would use the Bill Pugh Singleton Design Pattern. I would create a private constructor and a static inner helper class containing the singleton instance. The instance is created when getInstance() is called. Java class loading guarantees thread safety without explicit synchronization. The singleton would manage a shared HikariCP connection pool so that multiple application components reuse the same pool instead of creating separate connection pools. I would also close the pool during application shutdown.",
+  "responseTimeSeconds": 90
+}
+```
+
+Expected result:
+
+- Evaluation should complete.
+- Response should contain `nextQuestion`.
+- The next question should be question number 2.
+- If the evaluation score is 8 or higher, the next difficulty should be HARD.
+- If the score is lower, verify the configured difficulty rules.
+- Confirm the next question is actually stored in MySQL.
+- Confirm the session remains ACTIVE.
+
+If the backend fails to start due to file locking, capture the exact error. Do not immediately rewrite the interview module or repeat unnecessary diagnostics.
+
+---
+
+## 10. Remaining Development Work
+
+### Priority 1 — Finish and verify interview backend
+
+- [ ] Start backend after the latest changes.
+- [ ] Verify fresh interview creation.
+- [ ] Verify answer submission.
+- [ ] Verify `nextQuestion` is returned.
+- [ ] Verify next question is persisted.
+- [ ] Verify adaptive difficulty.
+- [ ] Verify retries do not create duplicate questions.
+- [ ] Verify failed next-question generation can be retried.
+- [ ] Verify session completion after 10 evaluated answers.
+- [ ] Verify interview history retrieval.
+
+### Priority 2 — Build AI Interview frontend
+
+The frontend interview experience is not yet confirmed as implemented.
+
+Build a polished chat-based interview interface with:
+
+- Role selection.
+- Difficulty selection.
+- Start interview button.
+- Interview session screen.
+- Current question display.
+- Answer text area.
+- Submit answer action.
+- Loading states during AI evaluation.
+- Evaluation feedback.
+- Next question display.
+- Question progress indicator.
+- Current difficulty indicator.
+- Interview completion screen.
+- Final performance report.
+
+Connect it to the existing interview APIs.
+
+The interface should not require a resume upload each time. It should use the user's saved baseline resume and analysis.
+
+### Priority 3 — Final Interview Report
+
+At the end of an interview, display:
+
+- Overall performance score.
+- Technical correctness.
+- Clarity.
+- Depth of understanding.
+- Relevance.
+- Strong areas.
+- Weak areas.
+- Missing technical concepts.
+- Recommended improvements.
+- Suggested topics to study.
+- Interview summary.
+
+Store the final report or ensure it can be reliably reconstructed from persisted evaluations.
+
+### Priority 4 — Skill Gap Analysis
+
+Compare:
+
+- Resume skills.
+- Skills expected for the target role.
+- Skills demonstrated during interviews.
+
+Show:
+
+- Strong skills.
+- Missing skills.
+- Weak skills.
+- Recommended skills to learn.
+- Priority levels.
+
+### Priority 5 — Career Roadmap
+
+Generate a personalized learning roadmap using:
+
+- Resume analysis.
+- Selected technical role.
+- Skill gaps.
+- Interview performance.
+
+Include learning priorities, milestones, and suggested projects.
+
+### Priority 6 — Preparation Hub
+
+Create a structured preparation area containing:
+
+- Role-based technical topics.
+- Important interview questions.
+- Practice topics.
+- Recommended learning resources.
+- Preparation progress.
+
+### Priority 7 — Progress Tracking
+
+Track:
+
+- Resume readiness score.
+- Number of interviews.
+- Average interview score.
+- Strongest skills.
+- Weakest skills.
+- Improvement over time.
+- Preparation progress.
+- Career-readiness trends.
+
+### Priority 8 — Final Integration and Quality Assurance
+
+- Connect all dashboard sections.
+- Verify frontend/backend integration.
+- Verify authentication and authorization.
+- Verify user-specific data isolation.
+- Handle loading, error, empty, and retry states.
+- Test responsive layouts.
+- Check database relationships and persistence.
+- Verify API security and input validation.
+- Remove unnecessary debug logs.
+- Prepare a professional README.
+- Prepare screenshots and a project demonstration.
+- Push the stable version to GitHub.
+
+---
+
+## 11. Recommended Project Development Order
+
+Do not develop all modules simultaneously.
+
+Recommended order:
+
+1. Finish live verification of adaptive interview backend.
+2. Complete interview frontend.
+3. Complete final interview report.
+4. Build Skill Gap Analysis.
+5. Build Career Roadmap.
+6. Build Preparation Hub.
+7. Build Progress Tracking.
+8. Integrate all modules into the dashboard.
+9. Test the complete application.
+10. Prepare GitHub documentation and project demo.
+
+The objective is to have a stable, demonstrable end-to-end application.
+
+---
+
+## 12. Development Workflow and Collaboration Rules
+
+The user develops locally using VS Code and GitHub Copilot Agent.
+
+Responsibilities:
+
+**ChatGPT — Architect and Reviewer**
+- Maintain project context.
+- Plan features and implementation order.
+- Explain architecture and technical decisions.
+- Prepare consolidated Copilot Agent prompts.
+- Review Copilot's reports and code changes.
+- Diagnose errors based on actual output.
+- Track completed, pending, and unverified work.
+
+**GitHub Copilot Agent — Implementation**
+- Inspect the actual project.
+- Modify local source code.
+- Implement requested features.
+- Run tests and builds.
+- Report changed files and test results.
+
+### Important collaboration preferences
+
+- Prefer one complete, consolidated Copilot prompt per task.
+- Do not send many small prompts for the same feature.
+- Inspect existing code before proposing modifications.
+- Avoid unnecessary rewrites of working features.
+- Preserve existing UI and architecture unless a change is required.
+- Avoid repeated diagnostic loops.
+- Keep explanations concise and step-by-step.
+- Do not claim something works until there is test or runtime evidence.
+- Copilot Student credits are limited, so use them carefully.
+- Do not ask the user to paste API keys into ChatGPT or Copilot prompts.
+
+---
+
+## 13. Permanent Documentation for Cross-Chat Continuity
+
+Create and maintain these files inside the project repository:
+
+- `PROJECT_CONTEXT.md` — Full project overview and requirements.
+- `ARCHITECTURE.md` — Technology stack, components, database design, APIs, and data flow.
+- `PROGRESS.md` — Completed, pending, and verified features.
+- `DECISIONS.md` — Important technical and product decisions.
+- `NEXT_STEPS.md` — Immediate next tasks and priorities.
+- `HANDOFF.md` — Current development checkpoint for continuing in another ChatGPT conversation.
+
+Update the documentation whenever a major feature is completed or architecture changes.
+
+Commit these files to GitHub so project context is not dependent on a single ChatGPT conversation.
+
+---
+
+## 14. Current Project Status
+
+| Area | Status |
+|---|---|
+| Authentication | Implemented; previously tested |
+| Dashboard UI | Implemented |
+| Resume upload | Implemented |
+| Resume text extraction | Implemented |
+| Gemini resume analysis | Implemented |
+| Resume analysis persistence | Implemented |
+| Resume analysis UI | Implemented |
+| Interview database foundation | Implemented |
+| Interview question generation | Groq integration tested |
+| Answer evaluation | Groq integration tested |
+| Adaptive question generation | Implemented |
+| Adaptive response fix | Unit-tested and compiled |
+| Latest adaptive live test | Pending |
+| Interview frontend | Pending |
+| Final interview report | Pending |
+| Skill Gap Analysis | Pending |
+| Career Roadmap | Pending |
+| Preparation Hub | Pending |
+| Progress Tracking | Pending |
+| Full integration testing | Pending |
+| Final deployment/demo preparation | Pending |
+
+---
+
+## 15. Exact Handoff Message for a New Chat
+
+When continuing in a new ChatGPT conversation, paste this:
+
+"I am continuing my HirePilot AI project. Read the attached PROJECT_CONTEXT.md or HANDOFF.md completely before suggesting changes.
+
+You are my project architect and reviewer. I use GitHub Copilot Agent in VS Code to implement code. Give me one consolidated Copilot prompt per task, conserve Copilot credits, and do not rewrite working features unnecessarily.
+
+Our stack is Java 17, Spring Boot 4.1.1, MySQL, HTML/CSS/Vanilla JavaScript, Gemini for resume analysis, and Groq for AI interviews.
+
+Resume upload, Gemini resume analysis, database persistence, and resume UI are implemented.
+
+The interview backend supports session creation, Groq question generation, answer evaluation, persistence, retry handling, and adaptive question generation.
+
+The latest Copilot fix added `nextQuestion` to InterviewAnswerResponse and added four adaptive-flow tests. Tests passed and fresh-output compilation succeeded, but a Maven clean build encountered Windows file-locking issues. We have NOT yet completed live runtime verification of the latest fix.
+
+Our immediate next task is to restart the backend and test a fresh interview session, verify that submitting an answer returns a persisted nextQuestion, and verify adaptive difficulty.
+
+After that, build the premium chat-based interview frontend, then the final interview report, Skill Gap Analysis, Career Roadmap, Preparation Hub, and Progress Tracking.
+
+Continue from the current checkpoint. Do not make me explain the project again."

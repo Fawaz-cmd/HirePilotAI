@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060B" />
+    <title>AI Interview — HirePilot AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="interview.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-glow ambient-glow--violet"></div>
+      <div class="ambient-glow ambient-glow--blue"></div>
+      <div class="ambient-glow ambient-glow--left"></div>
+    </div>
+
+    <header class="interview-topbar">
+      <a class="interview-brand" href="dashboard.html" aria-label="HirePilot AI dashboard">
+        <span class="interview-brand__mark" aria-hidden="true">H</span>
+        <span>HirePilot <b>AI</b></span>
+      </a>
+      <div class="interview-topbar__actions">
+        <span class="interview-topbar__context">INTERVIEW STUDIO</span>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-label="Switch to light mode"
+        >
+          <span class="theme-toggle__track">
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41"/></svg>
+            </span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <span class="theme-toggle__thumb"></span>
+          </span>
+        </button>
+        <a class="interview-back-link" href="dashboard.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h12"/></svg>
+          <span>Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="interview-page">
+      <div id="pageNotice" class="interview-notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="setup-view" id="setupView" aria-labelledby="setupTitle">
+        <div class="setup-intro">
+          <span class="interview-eyebrow"><span class="status-pulse"></span> PERSONALIZED PRACTICE</span>
+          <h1 id="setupTitle">Make your next answer<br /><span class="gradient-text">your strongest one.</span></h1>
+          <p>Practice with an adaptive AI interviewer that starts from your resume and adjusts the challenge as you go.</p>
+        </div>
+
+        <div class="setup-grid">
+          <section class="setup-card setup-card--resume" aria-labelledby="resumeCardTitle">
+            <div class="setup-card__heading">
+              <div class="setup-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+              </div>
+              <div>
+                <span class="interview-eyebrow">YOUR BASELINE</span>
+                <h2 id="resumeCardTitle">Saved resume</h2>
+              </div>
+            </div>
+            <div class="resume-summary" id="resumeSummary" aria-live="polite">
+              <span class="resume-summary__spinner" aria-hidden="true"></span>
+              <span>Finding your latest resume…</span>
+            </div>
+            <p class="setup-card__footnote">Your existing resume is used to personalize the questions. No re-upload needed.</p>
+          </section>
+
+          <form class="setup-card setup-form" id="interviewSetupForm">
+            <div class="setup-card__heading setup-card__heading--form">
+              <div>
+                <span class="interview-eyebrow">TAILOR YOUR SESSION</span>
+                <h2>Choose your focus</h2>
+              </div>
+              <span class="setup-step">01 <i>/</i> 02</span>
+            </div>
+
+            <label class="field-label" for="targetRole">Technical role</label>
+            <select id="targetRole" name="targetRole" class="interview-select">
+              <option>Backend Java Developer</option>
+              <option>Full Stack Developer</option>
+              <option>Frontend Developer</option>
+              <option>Python Developer</option>
+              <option>Software Engineer</option>
+              <option>Data Analyst</option>
+              <option>Machine Learning Engineer</option>
+            </select>
+
+            <fieldset class="difficulty-fieldset">
+              <legend class="field-label">Starting difficulty</legend>
+              <div class="difficulty-options">
+                <label class="difficulty-option">
+                  <input type="radio" name="difficulty" value="EASY" />
+                  <span class="difficulty-option__dot difficulty-option__dot--easy"></span>
+                  <span><b>Easy</b><small>Build confidence</small></span>
+                </label>
+                <label class="difficulty-option">
+                  <input type="radio" name="difficulty" value="MEDIUM" checked />
+                  <span class="difficulty-option__dot difficulty-option__dot--medium"></span>
+                  <span><b>Medium</b><small>Balanced challenge</small></span>
+                </label>
+                <label class="difficulty-option">
+                  <input type="radio" name="difficulty" value="HARD" />
+                  <span class="difficulty-option__dot difficulty-option__dot--hard"></span>
+                  <span><b>Hard</b><small>Go deeper</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="session-preview" aria-live="polite">
+              <span class="session-preview__label">SESSION PREVIEW</span>
+              <strong id="sessionPreviewText">Backend Java Developer <span>·</span> Medium</strong>
+            </div>
+            <button class="btn btn--primary btn--block interview-start-button" id="startInterviewButton" type="submit" disabled>
+              <span>Preparing your resume…</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <p class="setup-form__note">About 10 questions · Your difficulty adapts to your answers</p>
+          </form>
+        </div>
+        <p class="setup-security-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Your responses stay within your interview session.
+        </p>
+      </section>
+
+      <section class="workspace-view" id="workspaceView" aria-labelledby="workspaceTitle" hidden>
+        <div class="workspace-heading">
+          <div>
+            <span class="interview-eyebrow"><span class="status-pulse"></span> LIVE INTERVIEW</span>
+            <h1 id="workspaceTitle">Technical interview</h1>
+            <p id="workspaceRole">Personalized for your target role</p>
+          </div>
+          <div class="workspace-heading__meta">
+            <span class="difficulty-badge" id="headingDifficulty">MEDIUM</span>
+            <span class="session-live"><i></i> Session active</span>
+          </div>
+        </div>
+
+        <div class="interview-layout">
+          <div class="interview-main-column">
+            <section class="question-card" aria-labelledby="questionText">
+              <div class="question-card__top">
+                <div>
+                  <span class="interview-eyebrow">QUESTION <span id="questionNumber">01</span></span>
+                  <span class="question-progress-caption" id="questionProgressCaption">Your interview is just getting started</span>
+                </div>
+                <span class="question-type" id="questionType">INITIAL QUESTION</span>
+              </div>
+              <div class="question-divider"></div>
+              <div class="question-content">
+                <span class="question-mark" aria-hidden="true">Q</span>
+                <h2 id="questionText"></h2>
+              </div>
+
+              <form id="answerForm" class="answer-form">
+                <div class="answer-form__heading">
+                  <label for="answerText">Your answer</label>
+                  <span id="answerCharCount">0 / 20,000</span>
+                </div>
+                <textarea id="answerText" name="answerText" maxlength="20000" rows="8" placeholder="Walk through your approach, explain the trade-offs, and share how you would validate your solution…" required></textarea>
+                <div class="answer-form__footer">
+                  <span class="answer-hint">Clear reasoning matters as much as the final answer.</span>
+                  <button class="btn btn--primary interview-submit-button" id="submitAnswerButton" type="submit">
+                    <span>Submit answer</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                  </button>
+                </div>
+              </form>
+
+              <div class="evaluation-loading" id="evaluationLoading" aria-live="polite" hidden>
+                <span class="evaluation-loading__spinner" aria-hidden="true"></span>
+                <div><strong>Reviewing your answer</strong><span>Checking clarity, depth, and technical accuracy…</span></div>
+              </div>
+              <div class="interview-inline-notice" id="workspaceNotice" role="status" aria-live="polite" hidden></div>
+            </section>
+
+            <section class="evaluation-panel" id="evaluationPanel" aria-labelledby="evaluationTitle" hidden>
+              <div class="evaluation-panel__header">
+                <div>
+                  <span class="interview-eyebrow">YOUR PERFORMANCE</span>
+                  <h2 id="evaluationTitle">Answer evaluation</h2>
+                </div>
+                <div class="overall-score">
+                  <strong id="overallScore">—</strong><span>/10</span>
+                  <small>OVERALL</small>
+                </div>
+              </div>
+              <div class="score-grid" id="scoreGrid"></div>
+              <div class="feedback-grid">
+                <section class="feedback-card">
+                  <h3><span class="feedback-icon feedback-icon--good">+</span> Strengths</h3>
+                  <ul id="strengthsList"></ul>
+                </section>
+                <section class="feedback-card">
+                  <h3><span class="feedback-icon feedback-icon--focus">↗</span> Concepts to strengthen</h3>
+                  <ul id="missingConceptsList"></ul>
+                </section>
+                <section class="feedback-card feedback-card--wide">
+                  <h3><span class="feedback-icon feedback-icon--focus">✦</span> Improvement suggestions</h3>
+                  <ul id="suggestionsList"></ul>
+                </section>
+              </div>
+              <section class="sample-answer-card">
+                <span class="interview-eyebrow">A STRONGER WAY TO FRAME IT</span>
+                <h3>Sample strong answer</h3>
+                <p id="sampleStrongAnswer"></p>
+              </section>
+              <div class="evaluation-panel__footer">
+                <p>Take a moment to review your feedback before continuing.</p>
+                <button class="btn btn--primary" id="continueButton" type="button">
+                  <span>Continue to next question</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="interview-side-column" aria-label="Interview progress and tips">
+            <section class="side-card progress-card">
+              <div class="side-card__heading">
+                <div><span class="interview-eyebrow">YOUR PROGRESS</span><h2>Interview path</h2></div>
+                <span class="progress-fraction" id="progressFraction">0 / 10</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Interview questions completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                <span id="progressFill"></span>
+              </div>
+              <div class="progress-summary">
+                <strong id="questionsCompleted">0</strong>
+                <span>questions completed</span>
+              </div>
+              <div class="side-stat">
+                <span>Current difficulty</span>
+                <strong class="difficulty-badge difficulty-badge--small" id="sideDifficulty">MEDIUM</strong>
+              </div>
+              <div class="side-stat">
+                <span>Adaptive session</span>
+                <strong class="adaptive-status"><i></i> On</strong>
+              </div>
+            </section>
+
+            <section class="side-card instructions-card">
+              <span class="interview-eyebrow">A FEW REMINDERS</span>
+              <h2>Think out loud.</h2>
+              <ul class="instruction-list">
+                <li><span>01</span><p>Clarify assumptions before jumping into a solution.</p></li>
+                <li><span>02</span><p>Explain the reasoning and trade-offs behind your choices.</p></li>
+                <li><span>03</span><p>Use a concrete example when it helps make your point.</p></li>
+              </ul>
+              <div class="adaptive-note">
+                <span class="adaptive-note__sparkle" aria-hidden="true">✦</span>
+                <p>Your next question adapts to how you answer this one.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="completion-view" id="completionView" aria-labelledby="completionTitle" hidden>
+        <div class="completion-card">
+          <div class="completion-orbit" aria-hidden="true"><span>✓</span></div>
+          <span class="interview-eyebrow">SESSION COMPLETE</span>
+          <h1 id="completionTitle">You showed up.<br /><span class="gradient-text">That’s progress.</span></h1>
+          <p id="completionDescription">Your interview is complete. Review your performance and keep building on what you learned.</p>
+          <div class="completion-stats">
+            <div><strong id="completionQuestionCount">0</strong><span>answers reviewed</span></div>
+            <div><strong id="completionAverageScore">—</strong><span>average score</span></div>
+            <div><strong id="completionRole">—</strong><span>target role</span></div>
+          </div>
+          <div class="completion-actions">
+            <button class="btn btn--primary" id="viewReportButton" type="button">View interview report</button>
+            <a class="btn btn--secondary" href="dashboard.html">Return to dashboard</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-view" id="reportView" aria-labelledby="reportTitle" hidden>
+        <div class="report-heading">
+          <button class="text-button" id="backToCompletionButton" type="button">← Back to completion</button>
+          <span class="interview-eyebrow">YOUR SESSION SUMMARY</span>
+          <h1 id="reportTitle">Interview report</h1>
+          <p id="reportDescription"></p>
+        </div>
+        <div id="reportContent" class="report-content"></div>
+      </section>
+
+      <footer class="interview-footer">
+        <span>HirePilot AI <i>·</i> Interview Studio</span>
+        <span>Built for your next opportunity.</span>
+      </footer>
+    </main>
+
+    <script src="interview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HirePilot AI — Career Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <!-- ===================== AMBIENT BACKGROUND ===================== -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-glow ambient-glow--violet"></div>
+      <div class="ambient-glow ambient-glow--blue"></div>
+      <div class="ambient-glow ambient-glow--left"></div>
+    </div>
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__inner">
+        <!-- Logo -->
+        <div class="sidebar__logo">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#logoGrad)" stroke-width="1.5" fill="url(#logoFill)" />
+              <path d="M11 25V11M25 25V11M11 18h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M25 11l6 -2.5M25 18l6 -2.5" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+              <defs>
+                <linearGradient id="logoGrad" x1="2" y1="2" x2="34" y2="34">
+                  <stop stop-color="#7C5CFF" />
+                  <stop offset="1" stop-color="#5B8CFF" />
+                </linearGradient>
+                <linearGradient id="logoFill" x1="2" y1="2" x2="34" y2="34">
+                  <stop stop-color="#7C5CFF" stop-opacity="0.20" />
+                  <stop offset="1" stop-color="#5B8CFF" stop-opacity="0.08" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="sidebar__brand">
+            <span class="sidebar__brand-name">HirePilot AI</span>
+          
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar__nav" aria-label="Main navigation">
+          <p class="sidebar__nav-label">WORKSPACE</p>
+          <ul class="sidebar__nav-list">
+            <li>
+              <a href="#" class="nav-item nav-item--active" aria-current="page">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                </span>
+                <span class="nav-item__text">Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#resume-analysis" class="nav-item">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                </span>
+                <span class="nav-item__text">Resume</span>
+              </a>
+            </li>
+            <li>
+              <a href="interview.html" class="nav-item">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+                </span>
+                <span class="nav-item__text">AI Interview</span>
+              </a>
+            </li>
+          </ul>
+
+          <p class="sidebar__nav-label">CAREER INTELLIGENCE</p>
+          <ul class="sidebar__nav-list">
+            <li>
+              <a href="#skill-gap" class="nav-item">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+                </span>
+                <span class="nav-item__text">Skill Gap Analysis</span>
+              </a>
+            </li>
+            <li>
+              <a href="#roadmap" class="nav-item">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><path d="M18 3v6"/><circle cx="18" cy="12" r="3"/><path d="M6 7c0 2 4 2 6 4s6 2 6 4"/></svg>
+                </span>
+                <span class="nav-item__text">Career Roadmap</span>
+              </a>
+            </li>
+            <li>
+              <a href="#preparation" class="nav-item">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </span>
+                <span class="nav-item__text">Preparation Hub</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress" class="nav-item">
+                <span class="nav-item__icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                </span>
+                <span class="nav-item__text">Progress</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Bottom -->
+        <div class="sidebar__bottom">
+          <a href="#settings" class="nav-item" id="settingsNavLink">
+            <span class="nav-item__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span class="nav-item__text">Settings</span>
+          </a>
+
+          <button
+            type="button"
+            class="sidebar__profile"
+            id="sidebarProfileButton"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="profileMenu"
+          >
+            <span class="avatar avatar--sm" id="sidebarAvatar">U</span>
+            <span class="sidebar__profile-info">
+              <span class="sidebar__profile-name" id="sidebarUserName">User</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="main">
+      <!-- Header -->
+      <header class="header">
+        <div class="header__left">
+          <button class="header__menu-btn" id="menuToggle" aria-label="Open menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="header__page-title">Overview</span>
+        </div>
+
+        <div class="header__right">
+          <!-- Search -->
+          <button
+            class="header__btn"
+            id="dashboardSearchButton"
+            type="button"
+            aria-label="Search dashboard"
+            aria-haspopup="dialog"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+
+          <!-- Notifications -->
+          <button
+            class="header__btn header__btn--notify"
+            id="dashboardNotificationsButton"
+            type="button"
+            aria-label="Notifications"
+            aria-controls="notificationPanel"
+            aria-expanded="false"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="header__notify-dot" id="notificationIndicator" hidden aria-hidden="true"></span>
+          </button>
+
+          <!-- Theme toggle -->
+          <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="true" aria-label="Toggle dark mode">
+            <span class="theme-toggle__track">
+              <span class="theme-toggle__icon theme-toggle__icon--sun">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </span>
+              <span class="theme-toggle__icon theme-toggle__icon--moon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </span>
+              <span class="theme-toggle__thumb"></span>
+            </span>
+          </button>
+
+          <!-- Avatar -->
+          <button
+            class="avatar avatar--md"
+            id="headerAvatar"
+            type="button"
+            title="Open profile menu"
+            aria-label="Open profile menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="profileMenu"
+          >U</button>
+        </div>
+        <section class="dashboard-popover notification-panel" id="notificationPanel" aria-labelledby="notificationsHeading" hidden>
+          <div class="dashboard-popover__header">
+            <div>
+              <h2 id="notificationsHeading">Notifications</h2>
+              <p>Updates from saved recent activity.</p>
+            </div>
+            <button type="button" class="dashboard-icon-button" data-close-popover aria-label="Close notifications">×</button>
+          </div>
+          <p class="notification-panel__note">These updates come from your activity history; no separate notification feed is stored.</p>
+          <section aria-labelledby="unreadNotificationsHeading">
+            <div class="dashboard-popover__section-head">
+              <h3 id="unreadNotificationsHeading">Unread updates</h3>
+              <button type="button" class="dashboard-text-button" id="markAllNotificationsRead" hidden>Mark all as read</button>
+            </div>
+            <div class="notification-list" id="unreadNotifications"></div>
+          </section>
+          <section aria-labelledby="readNotificationsHeading">
+            <h3 class="dashboard-popover__section-title" id="readNotificationsHeading">Recent activity</h3>
+            <div class="notification-list" id="readNotifications"></div>
+          </section>
+          <p class="notification-empty" id="notificationEmpty" hidden>No recent activity is available yet.</p>
+        </section>
+
+        <section class="dashboard-popover profile-menu" id="profileMenu" role="menu" aria-label="Profile menu" hidden>
+          <div class="profile-menu__identity">
+            <strong id="profileMenuName">Loading profile…</strong>
+            <span id="profileMenuEmail"></span>
+          </div>
+          <a href="#settings-account" role="menuitem" data-profile-navigation>Profile</a>
+          <a href="#settings" role="menuitem" data-profile-navigation>Settings</a>
+          <button type="button" role="menuitem" id="profileLogoutButton">Log out</button>
+          <p class="profile-menu__error" id="logoutError" role="status" hidden></p>
+        </section>
+      </header>
+
+      <dialog class="dashboard-search-dialog" id="dashboardSearchDialog" aria-labelledby="dashboardSearchHeading">
+        <div class="dashboard-search-dialog__head">
+          <div>
+            <span class="section-head__label">QUICK NAVIGATION</span>
+            <h2 id="dashboardSearchHeading">Search HirePilot</h2>
+          </div>
+          <button type="button" class="dashboard-icon-button" id="closeDashboardSearch" aria-label="Close search">×</button>
+        </div>
+        <label class="dashboard-search-field">
+          <span class="sr-only">Search modules and sections</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="dashboardSearchInput" placeholder="Search modules or settings…" autocomplete="off">
+        </label>
+        <p class="dashboard-search-dialog__hint">Type to filter. Press Enter to open the first result.</p>
+        <div class="dashboard-search-results" id="dashboardSearchResults" role="listbox" aria-label="Dashboard destinations"></div>
+        <p class="dashboard-search-empty" id="dashboardSearchEmpty" role="status" hidden>No matching dashboard sections.</p>
+      </dialog>
+
+      <!-- Content -->
+      <main class="content">
+        <!-- ===================== HERO + READINESS ===================== -->
+        <section class="hero-row reveal">
+          <div class="hero">
+            <span class="eyebrow">YOUR CAREER COMMAND CENTER</span>
+            <h1 class="hero__title">
+              Good to see you,<br />
+              <span class="gradient-text" id="heroUserName">User.</span>
+            </h1>
+            <p class="hero__desc">
+              Turn your current skills into a clear path toward your target role.
+              HirePilot learns from every step you take.
+            </p>
+            <div class="hero__actions">
+              <button class="btn btn--primary">
+                <span>Start your career analysis</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="btn btn--secondary">
+                View roadmap
+              </button>
+            </div>
+          </div>
+
+          <!-- Readiness card -->
+          <div class="readiness-card">
+            <div class="readiness-card__header">
+              <span class="readiness-card__eyebrow">AI CAREER READINESS</span>
+            </div>
+            <h3 class="readiness-card__title">Build your readiness</h3>
+
+            <div class="readiness-ring-wrap">
+              <svg class="readiness-ring" width="220" height="220" viewBox="0 0 220 220">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7C5CFF" />
+                    <stop offset="50%" stop-color="#5B8CFF" />
+                    <stop offset="100%" stop-color="#42D9FF" />
+                  </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="92" fill="none" stroke="var(--ring-track)" stroke-width="12" />
+                <circle
+                  id="readinessFill"
+                  cx="110" cy="110" r="92"
+                  fill="none"
+                  stroke="url(#ringGrad)"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-dasharray="578"
+                  stroke-dashoffset="578"
+                  transform="rotate(-90 110 110)"
+                />
+              </svg>
+              <div class="readiness-ring__center">
+                <span class="readiness-ring__value" id="readinessValue">0%</span>
+                <span class="readiness-ring__label">Readiness</span>
+              </div>
+            </div>
+
+            <p class="readiness-card__text">Your journey starts here.</p>
+            <p class="readiness-card__sub">
+              Complete your resume analysis to unlock personalized career intelligence.
+            </p>
+
+            <div class="readiness-card__journey">
+              <span class="journey-step journey-step--active">Resume</span>
+              <span class="journey-line"></span>
+              <span class="journey-step">Interview</span>
+              <span class="journey-line"></span>
+              <span class="journey-step">Skills</span>
+              <span class="journey-line"></span>
+              <span class="journey-step">Ready</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== METRIC CARDS ===================== -->
+        <section class="metrics-grid reveal">
+          <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--violet">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            </div>
+            <div class="metric-card__body">
+              <span class="metric-card__label">Resume Score</span>
+              <span class="metric-card__value">—</span>
+              <span class="metric-card__hint">Upload to analyze</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+            </div>
+            <div class="metric-card__body">
+              <span class="metric-card__label">Interview Score</span>
+              <span class="metric-card__value">—</span>
+              <span class="metric-card__hint">No interview yet</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+            </div>
+            <div class="metric-card__body">
+              <span class="metric-card__label">Skill Gaps</span>
+              <span class="metric-card__value">—</span>
+              <span class="metric-card__hint">Waiting for analysis</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-card__icon metric-card__icon--green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+            </div>
+            <div class="metric-card__body">
+              <span class="metric-card__label">Learning Progress</span>
+              <span class="metric-card__value" id="dashboardLearningProgressValue">—</span>
+              <span class="metric-card__hint" id="dashboardLearningProgressHint">Progress is not available yet</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== CAREER INTELLIGENCE ===================== -->
+        <section class="intelligence reveal">
+          <div class="section-head">
+            <span class="section-head__label">CAREER INTELLIGENCE</span>
+            <h2 class="section-head__title">Your next move, made clearer.</h2>
+          </div>
+
+          <div class="intelligence-grid">
+            <!-- Card 1: Resume Intelligence -->
+            <div class="intel-card">
+              <div class="intel-card__head">
+                <span class="intel-card__num"> RESUME INTELLIGENCE</span>
+                <h3 class="intel-card__title">Understand your starting point.</h3>
+                <p class="intel-card__desc">
+                  HirePilot extracts your skills, projects and experience to build your career profile.
+                </p>
+              </div>
+
+              <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload resume">
+                <div class="upload-zone__inner">
+                  <div class="upload-zone__icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6"/><path d="M9 15l3-3 3 3"/></svg>
+                  </div>
+                  <p class="upload-zone__title">Drop your resume here</p>
+                  <p class="upload-zone__hint">PDF or DOCX · Maximum 5 MB</p>
+                  <input
+    type="file"
+    id="resumeFileInput"
+    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    hidden
+/>
+                  <button
+    type="button"
+    class="btn btn--primary btn--sm"
+    id="uploadResumeButton"
+>
+    Upload Resume
+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: AI Interviewer -->
+            <div class="intel-card">
+              <div class="intel-card__head">
+                <span class="intel-card__num">AI INTERVIEWER</span>
+                <h3 class="intel-card__title">A tougher interview. A smarter you.</h3>
+                <p class="intel-card__desc">
+                  Your interview adapts to your resume, target role, gaps and previous performance.
+                </p>
+              </div>
+
+              <div class="chat-preview">
+                <div class="chat-preview__msg">
+                  <div class="chat-preview__avatar">
+                    <span>H</span>
+                  </div>
+                  <div class="chat-preview__bubble">
+                    <span class="chat-preview__name">HirePilot AI</span>
+                    <p class="chat-preview__text">
+                      Once your resume is analyzed, I'll prepare a personalized interview for you.
+                    </p>
+                  </div>
+                </div>
+                <div class="chat-preview__typing">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <a class="btn btn--primary btn--block" href="interview.html">
+                <span>Start Interview</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== NEXT BEST ACTION ===================== -->
+        <section class="next-action reveal">
+          <div class="next-action__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          </div>
+          <div class="next-action__body">
+            <h3 class="next-action__title">Complete your resume analysis</h3>
+            <p class="next-action__desc">
+              Unlock your personalized skill gaps, interview plan and career roadmap.
+            </p>
+          </div>
+          <button class="btn btn--primary">
+            <span>Analyze Resume</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </section>
+
+        <!-- ===================== RESUME ANALYSIS ===================== -->
+        <section class="resume-analysis panel reveal" id="resume-analysis">
+          <div class="panel__head">
+            <div class="panel__head-left">
+              <div class="panel__icon panel__icon--violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              </div>
+              <div>
+                <span class="section-head__label">RESUME ANALYSIS</span>
+                <h2 class="panel__title">Your professional profile</h2>
+                <div class="resume-analysis__metadata">
+                  <span id="analysisFilename">Resume filename unavailable</span>
+                  <span id="analysisDate">Analysis date unavailable</span>
+                </div>
+              </div>
+            </div>
+            <div class="resume-analysis__score" aria-label="Resume score">
+              <span class="resume-analysis__eyebrow">RESUME SCORE</span>
+              <strong id="analysisResumeScore">—</strong>
+            </div>
+          </div>
+
+          <div class="resume-analysis__overview">
+            <div class="resume-analysis__identity">
+              <span class="resume-analysis__eyebrow">CANDIDATE</span>
+              <h3 class="resume-analysis__candidate" id="analysisCandidateName">Analysis pending</h3>
+              <span class="resume-analysis__experience" id="analysisExperienceLevel">Experience level unavailable</span>
+            </div>
+            <div class="resume-analysis__summary">
+              <span class="resume-analysis__eyebrow">PROFESSIONAL SUMMARY</span>
+              <p id="analysisProfessionalSummary">Your professional summary will appear after your resume is analyzed.</p>
+            </div>
+          </div>
+
+          <div class="resume-analysis__grid">
+            <div class="resume-analysis__block">
+              <h3 class="resume-analysis__block-title">Technical skills</h3>
+              <div class="analysis-chip-list" id="analysisTechnicalSkills"></div>
+            </div>
+            <div class="resume-analysis__block">
+              <h3 class="resume-analysis__block-title">Recommended roles</h3>
+              <div class="analysis-chip-list" id="analysisRecommendedRoles"></div>
+            </div>
+            <div class="resume-analysis__block">
+              <h3 class="resume-analysis__block-title">Projects</h3>
+              <div class="analysis-list" id="analysisProjects"></div>
+            </div>
+            <div class="resume-analysis__block">
+              <h3 class="resume-analysis__block-title">Strengths</h3>
+              <div class="analysis-list" id="analysisStrengths"></div>
+            </div>
+            <div class="resume-analysis__block">
+              <h3 class="resume-analysis__block-title">Education</h3>
+              <div class="analysis-list" id="analysisEducation"></div>
+            </div>
+            <div class="resume-analysis__block">
+              <h3 class="resume-analysis__block-title">Certifications</h3>
+              <div class="analysis-list" id="analysisCertifications"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SKILL GAP + ROADMAP ===================== -->
+        <section class="dual-grid reveal">
+          <!-- Skill Gap -->
+          <div class="panel skill-gap-panel" id="skill-gap">
+            <div class="panel__head">
+              <div class="panel__head-left">
+                <div class="panel__icon panel__icon--cyan">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+                </div>
+                <div>
+                  <h3 class="panel__title">Skill Gap Analysis</h3>
+                  <p class="skill-gap__subtitle" id="skillGapTargetRole">Based on your saved profile and interview evidence</p>
+                </div>
+              </div>
+              <button class="btn btn--secondary skill-gap__refresh" id="refreshSkillGapAnalysis" type="button">Refresh analysis</button>
+            </div>
+
+            <p class="skill-gap__status" id="skillGapStatus" role="status" aria-live="polite">Loading saved resume and interview evidence...</p>
+
+            <div class="skill-gap__overview" id="skillGapOverview" hidden>
+              <div class="skill-gap__readiness">
+                <span class="skill-gap__eyebrow">OVERALL SKILL READINESS</span>
+                <strong id="skillGapReadiness">—</strong>
+                <span id="skillGapReadinessNote">Based on completed interview evaluations</span>
+              </div>
+              <div class="skill-gap__counts">
+                <div><strong id="skillGapSkillCount">0</strong><span>skills identified</span></div>
+                <div><strong id="skillGapEvaluationCount">0</strong><span>evaluations reviewed</span></div>
+              </div>
+            </div>
+
+            <p class="skill-gap__notice" id="skillGapEvidenceNotice" hidden></p>
+
+            <div class="skill-gap__content" id="skillGapContent" hidden>
+              <section class="skill-gap__section">
+                <h4>Skills overview</h4>
+                <p class="skill-gap__helper">Statuses reflect completed interview evidence. Resume-only skills remain not assessed.</p>
+                <div class="skill-gap__evidence-list" id="skillGapEvidence"></div>
+              </section>
+
+              <section class="skill-gap__section skill-gap__improvements" id="skillGapImprovementsSection" hidden>
+                <h4>Top improvement priorities</h4>
+                <div class="skill-gap__cards" id="skillGapCards"></div>
+                <details class="skill-gap__more" id="skillGapAllImprovements" hidden>
+                  <summary>View all improvement areas</summary>
+                  <div class="skill-gap__cards" id="skillGapAdditionalCards"></div>
+                </details>
+              </section>
+
+              <section class="skill-gap__section">
+                <h4>Strong skills</h4>
+                <div class="skill-gap__strength-list" id="skillGapStrengths"></div>
+              </section>
+
+              <details class="skill-gap__section skill-gap__details" id="skillGapDetailedEvidence">
+                <summary>Detailed interview evidence</summary>
+                <p class="skill-gap__helper">Supporting strengths and evaluation observations are grouped under the relevant skill.</p>
+                <div class="skill-gap__detail-list" id="skillGapDetailedEvidenceList"></div>
+              </details>
+            </div>
+
+            <div class="empty-state" id="skillGapEmpty" hidden>
+              <div class="empty-state__icon">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              </div>
+              <p class="empty-state__text">
+                Your personalized skill gaps will appear here after your resume analysis.
+              </p>
+
+              <div class="skill-placeholders">
+                <div class="skill-placeholder">
+                  <span class="skill-placeholder__label"></span>
+                  <div class="skill-placeholder__bar"><div class="skill-placeholder__fill" style="width: 35%"></div></div>
+                </div>
+                <div class="skill-placeholder">
+                  <span class="skill-placeholder__label"></span>
+                  <div class="skill-placeholder__bar"><div class="skill-placeholder__fill" style="width: 55%"></div></div>
+                </div>
+                <div class="skill-placeholder">
+                  <span class="skill-placeholder__label"></span>
+                  <div class="skill-placeholder__bar"><div class="skill-placeholder__fill" style="width: 25%"></div></div>
+                </div>
+                <div class="skill-placeholder">
+                  <span class="skill-placeholder__label"></span>
+                  <div class="skill-placeholder__bar"><div class="skill-placeholder__fill" style="width: 70%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Career Roadmap -->
+          <div class="panel" id="roadmap">
+            <div class="panel__head">
+              <div class="panel__head-left">
+                <div class="panel__icon panel__icon--violet">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><path d="M18 3v6"/><circle cx="18" cy="12" r="3"/><path d="M6 7c0 2 4 2 6 4s6 2 6 4"/></svg>
+                </div>
+                <h3 class="panel__title">Career Roadmap</h3>
+              </div>
+              <button class="btn btn--secondary roadmap__refresh" id="refreshCareerRoadmap" type="button">Refresh roadmap</button>
+            </div>
+
+            <p class="roadmap__status" id="careerRoadmapStatus" role="status" aria-live="polite">Loading your personalized roadmap...</p>
+
+            <div class="roadmap__overview" id="careerRoadmapOverview" hidden>
+              <div class="roadmap__progress-copy">
+                <span>ROADMAP COMPLETION</span>
+                <strong id="careerRoadmapCompletion">0%</strong>
+                <p id="careerRoadmapRole"></p>
+              </div>
+              <div class="roadmap__progress-side">
+                <div class="roadmap__progress-track" role="progressbar" id="careerRoadmapProgress" aria-label="Career roadmap completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="roadmap__progress-fill" id="careerRoadmapProgressFill"></div>
+                </div>
+                <p id="careerRoadmapProgressCount">0 of 0 milestones completed</p>
+                <p class="roadmap__next" id="careerRoadmapNext"></p>
+              </div>
+            </div>
+
+            <p class="roadmap__evidence" id="careerRoadmapEvidence" hidden></p>
+            <div class="roadmap__phases" id="careerRoadmapPhases" hidden></div>
+            <div class="roadmap__empty" id="careerRoadmapEmpty" hidden>
+              Choose a target technical role in your profile to generate a personalized roadmap.
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== PREPARATION HUB ===================== -->
+        <section class="preparation-section reveal" id="preparation">
+          <div class="panel">
+            <div class="panel__head">
+              <div class="panel__head-left">
+                <div class="panel__icon panel__icon--cyan">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <div>
+                  <h3 class="panel__title">Preparation Hub</h3>
+                  <p class="preparation__subtitle">Focused topics from your skill gaps, with trusted resources.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="preparation__status" id="preparationStatus" role="status" aria-live="polite">Loading your recommended topics...</p>
+
+            <div class="preparation__content" id="preparationContent" hidden>
+              <div class="preparation__overview" aria-label="Preparation progress">
+                <div><strong id="preparationTotal">0</strong><span>Total topics</span></div>
+                <div><strong id="preparationCompleted">0</strong><span>Completed</span></div>
+                <div>
+                  <strong id="preparationPercentage">0%</strong>
+                  <span>Completion</span>
+                  <div class="preparation__progress-track" role="progressbar" id="preparationProgress" aria-label="Preparation completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="preparation__progress-fill" id="preparationProgressFill"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="preparation__topics" id="preparationTopics"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== PROGRESS ===================== -->
+        <section class="progress-section reveal" id="progress">
+          <div class="panel progress-tracking">
+            <div class="panel__head">
+              <div class="panel__head-left">
+                <div class="panel__icon panel__icon--green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                </div>
+                <h3 class="panel__title">Progress Tracking</h3>
+              </div>
+            </div>
+
+            <p class="progress__status" id="progressTrackingStatus" role="status" aria-live="polite">
+              Loading your progress...
+            </p>
+
+            <div class="progress__content" id="progressTrackingContent" hidden>
+              <article class="progress__overall">
+                <div>
+                  <span class="progress__eyebrow">OVERALL CAREER PREPARATION</span>
+                  <strong class="progress__overall-value" id="progressOverallValue">Not available yet</strong>
+                  <p class="progress__overall-copy" id="progressOverallDescription"></p>
+                </div>
+                <div>
+                  <div class="progress__track" id="progressOverallTrack" role="progressbar"
+                       aria-label="Overall career preparation progress"
+                       aria-valuemin="0" aria-valuemax="100" hidden>
+                    <div class="progress__track-fill" id="progressOverallFill"></div>
+                  </div>
+                  <p class="progress__measure-count" id="progressMeasureCount"></p>
+                </div>
+              </article>
+
+              <div class="progress__cards" id="progressModuleCards"></div>
+
+              <section class="progress__activity" aria-labelledby="progressActivityTitle">
+                <h4 id="progressActivityTitle">Recent activity</h4>
+                <div id="progressActivityList"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SETTINGS ===================== -->
+        <section class="settings-section reveal" id="settings">
+          <div class="panel settings-panel">
+            <div class="panel__head">
+              <div class="panel__head-left">
+                <div class="panel__icon panel__icon--violet" aria-hidden="true">⚙</div>
+                <div>
+                  <h3 class="panel__title">Settings</h3>
+                  <p class="settings__subtitle">Manage your dashboard preferences and account details.</p>
+                </div>
+              </div>
+            </div>
+            <div class="settings__grid">
+              <section class="settings-card" aria-labelledby="settingsAppearanceHeading">
+                <h4 id="settingsAppearanceHeading">Appearance</h4>
+                <p>Current theme: <strong id="settingsThemeValue">Dark</strong></p>
+                <button type="button" class="dashboard-text-button" id="settingsThemeFocus">Go to the theme switch</button>
+              </section>
+              <section class="settings-card" id="settings-account" aria-labelledby="settingsAccountHeading">
+                <h4 id="settingsAccountHeading">Account information</h4>
+                <dl class="settings-account">
+                  <div><dt>Name</dt><dd id="settingsAccountName">Loading…</dd></div>
+                  <div><dt>Email</dt><dd id="settingsAccountEmail">Loading…</dd></div>
+                </dl>
+                <p class="settings__readonly">Account details are read-only here.</p>
+              </section>
+            </div>
+            <div class="settings__actions">
+              <button type="button" class="btn btn--secondary" id="settingsLogoutButton">Log out</button>
+              <p class="settings__logout-error" id="settingsLogoutError" role="status" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== FOOTER ===================== -->
+        <footer class="footer">
+          <p>© 2026 HirePilot AI</p>
+          <p class="footer__tag">Your career. Your next move. (created by FAWAZ)</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
