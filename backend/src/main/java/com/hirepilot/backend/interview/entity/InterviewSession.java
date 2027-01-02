@@ -56,15 +56,12 @@ public class InterviewSession {
     @Column(name = "overall_score")
     private Double overallScore;
 
-    @Lob
     @Column(name = "strengths", columnDefinition = "JSON")
     private String strengths;
 
-    @Lob
     @Column(name = "weaknesses", columnDefinition = "JSON")
     private String weaknesses;
 
-    @Lob
     @Column(name = "recommendations", columnDefinition = "JSON")
     private String recommendations;
 

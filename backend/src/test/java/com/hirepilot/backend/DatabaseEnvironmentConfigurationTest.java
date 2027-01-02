@@ -1,5 +1,12 @@
 package com.hirepilot.backend;
 
+import com.hirepilot.backend.careerroadmap.entity.CareerRoadmap;
+import com.hirepilot.backend.interview.entity.InterviewEvaluation;
+import com.hirepilot.backend.interview.entity.InterviewSession;
+import com.hirepilot.backend.resume.entity.ResumeAnalysis;
+import jakarta.persistence.Column;
+import jakarta.persistence.Lob;
+import org.hibernate.dialect.MariaDBDialect;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.MutablePropertySources;
@@ -7,8 +14,10 @@ import org.springframework.core.env.PropertySourcesPropertyResolver;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Types;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -16,6 +25,7 @@ import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -115,6 +125,53 @@ class DatabaseEnvironmentConfigurationTest {
                 resolver.resolveRequiredPlaceholders(
                         properties().getProperty("spring.datasource.password")
                 )
+        );
+    }
+
+    @Test
+    void jsonStringMappingsMatchMariaDbLongTextMetadata()
+            throws NoSuchFieldException {
+        Map<Class<?>, List<String>> jsonFields = Map.of(
+                CareerRoadmap.class,
+                List.of("roadmapData"),
+                ResumeAnalysis.class,
+                List.of(
+                        "education",
+                        "technicalSkills",
+                        "projects",
+                        "certifications",
+                        "strengths",
+                        "skillGaps",
+                        "recommendedRoles"
+                ),
+                InterviewSession.class,
+                List.of("strengths", "weaknesses", "recommendations"),
+                InterviewEvaluation.class,
+                List.of("strengths", "weaknesses", "idealAnswerPoints")
+        );
+
+        for (Map.Entry<Class<?>, List<String>> entity : jsonFields.entrySet()) {
+            for (String fieldName : entity.getValue()) {
+                Field field = entity.getKey().getDeclaredField(fieldName);
+                Column column = field.getAnnotation(Column.class);
+
+                assertEquals(String.class, field.getType());
+                assertNotNull(column);
+                assertEquals("JSON", column.columnDefinition());
+                assertFalse(
+                        field.isAnnotationPresent(Lob.class),
+                        () -> entity.getKey().getSimpleName() + "."
+                                + fieldName + " must not map JSON as CLOB"
+                );
+            }
+        }
+
+        MariaDBDialect dialect = new MariaDBDialect();
+        assertTrue(
+                dialect.equivalentTypes(Types.VARCHAR, Types.LONGVARCHAR)
+        );
+        assertFalse(
+                dialect.equivalentTypes(Types.CLOB, Types.LONGVARCHAR)
         );
     }
 

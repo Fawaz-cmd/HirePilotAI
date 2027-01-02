@@ -41,11 +41,9 @@ public class InterviewEvaluation {
     @Column(name = "relevance")
     private Double relevance;
 
-    @Lob
     @Column(name = "strengths", columnDefinition = "JSON")
     private String strengths;
 
-    @Lob
     @Column(name = "weaknesses", columnDefinition = "JSON")
     private String weaknesses;
 
@@ -53,7 +51,6 @@ public class InterviewEvaluation {
     @Column(name = "feedback", columnDefinition = "TEXT")
     private String feedback;
 
-    @Lob
     @Column(name = "ideal_answer_points", columnDefinition = "JSON")
     private String idealAnswerPoints;
 
