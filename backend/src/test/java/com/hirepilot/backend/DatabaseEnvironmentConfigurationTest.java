@@ -7,11 +7,17 @@ import org.springframework.core.env.PropertySourcesPropertyResolver;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DatabaseEnvironmentConfigurationTest {
 
@@ -28,12 +34,24 @@ class DatabaseEnvironmentConfigurationTest {
         }
 
         assertEquals(
+                "${DB_URL}",
+                properties.getProperty("spring.datasource.url")
+        );
+        assertEquals(
+                "org.mariadb.jdbc.Driver",
+                properties.getProperty("spring.datasource.driver-class-name")
+        );
+        assertEquals(
                 "${DB_USERNAME}",
                 properties.getProperty("spring.datasource.username")
         );
         assertEquals(
                 "${DB_PASSWORD}",
                 properties.getProperty("spring.datasource.password")
+        );
+        assertEquals(
+                "validate",
+                properties.getProperty("spring.jpa.hibernate.ddl-auto")
         );
 
         PropertySourcesPropertyResolver missingVariables =
@@ -43,17 +61,32 @@ class DatabaseEnvironmentConfigurationTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> missingVariables.resolveRequiredPlaceholders(
+                        properties.getProperty("spring.datasource.url")
+                )
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> missingVariables.resolveRequiredPlaceholders(
                         properties.getProperty("spring.datasource.username")
+                )
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> missingVariables.resolveRequiredPlaceholders(
+                        properties.getProperty("spring.datasource.password")
                 )
         );
     }
 
     @Test
-    void datasourceCredentialsResolveFromTheEnvironmentProperties() {
+    void datasourceConfigurationResolvesFromEnvironmentProperties() {
         MutablePropertySources sources = new MutablePropertySources();
         sources.addFirst(new MapPropertySource(
                 "test-environment",
                 Map.of(
+                        "DB_URL",
+                        "jdbc:mariadb://db.example.test:3307/hirepilot"
+                                + "?sslMode=verify-full",
                         "DB_USERNAME", "local-test-user",
                         "DB_PASSWORD", "local-test-password"
                 )
@@ -61,13 +94,103 @@ class DatabaseEnvironmentConfigurationTest {
         PropertySourcesPropertyResolver resolver =
                 new PropertySourcesPropertyResolver(sources);
 
+        String resolvedUrl = resolveDataSourceUrl(resolver);
+        assertTrue(
+                resolvedUrl.startsWith("jdbc:mariadb://"),
+                "Resolved datasource URL must use the MariaDB JDBC scheme."
+        );
+        assertEquals(
+                "jdbc:mariadb://db.example.test:3307/hirepilot"
+                        + "?sslMode=verify-full",
+                resolvedUrl
+        );
         assertEquals(
                 "local-test-user",
-                resolver.resolveRequiredPlaceholders("${DB_USERNAME}")
+                resolver.resolveRequiredPlaceholders(
+                        properties().getProperty("spring.datasource.username")
+                )
         );
         assertEquals(
                 "local-test-password",
-                resolver.resolveRequiredPlaceholders("${DB_PASSWORD}")
+                resolver.resolveRequiredPlaceholders(
+                        properties().getProperty("spring.datasource.password")
+                )
         );
+    }
+
+    private String resolveDataSourceUrl(
+            PropertySourcesPropertyResolver resolver
+    ) {
+        return resolver.resolveRequiredPlaceholders(
+                properties().getProperty("spring.datasource.url")
+        );
+    }
+
+    @Test
+    void productionInitializationScriptCoversEveryEntityTableWithoutDestructiveDdl()
+            throws IOException {
+        Path script = Path.of("database", "production_mariadb_11_8.sql");
+        if (!Files.exists(script)) {
+            script = Path.of(
+                    "..",
+                    "database",
+                    "production_mariadb_11_8.sql"
+            );
+        }
+        String sql = Files.readString(script);
+        List<String> tables = List.of(
+                "users",
+                "resumes",
+                "resume_analysis",
+                "password_reset_tokens",
+                "career_roadmaps",
+                "preparation_progress",
+                "interview_sessions",
+                "interview_questions",
+                "interview_answers",
+                "interview_evaluations"
+        );
+
+        for (String table : tables) {
+            assertTrue(
+                    Pattern.compile(
+                            "CREATE\\s+TABLE\\s+IF\\s+NOT\\s+EXISTS\\s+"
+                                    + table + "\\b",
+                            Pattern.CASE_INSENSITIVE
+                    ).matcher(sql).find(),
+                    () -> "Missing idempotent table definition: " + table
+            );
+        }
+        assertFalse(
+                Pattern.compile(
+                        "\\b(DROP|TRUNCATE)\\s+(TABLE|DATABASE)\\b",
+                        Pattern.CASE_INSENSITIVE
+                ).matcher(sql).find()
+        );
+        assertFalse(
+                Pattern.compile(
+                        "\\bDELETE\\s+FROM\\b",
+                        Pattern.CASE_INSENSITIVE
+                ).matcher(sql).find()
+        );
+    }
+
+    private Properties properties() {
+        Properties properties = new Properties();
+        try (InputStream input = getClass().getClassLoader()
+                .getResourceAsStream("application.properties")) {
+            if (input == null) {
+                throw new IllegalStateException(
+                        "application.properties is missing."
+                );
+            }
+            properties.load(input);
+            return properties;
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Could not read application.properties.",
+                    exception
+            );
+        }
     }
 }

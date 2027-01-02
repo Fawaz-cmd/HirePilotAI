@@ -1,21 +1,28 @@
 # HirePilot AI backend
 
-## Local database configuration
+## MariaDB database configuration
 
-The backend connects to the existing MySQL database at
-`jdbc:mysql://localhost:3306/hirepilot`. Set `DB_USERNAME` and `DB_PASSWORD`
-in the environment used to launch the backend. Spring Boot does not load `.env`
-files automatically; the repository-level `.env.example` contains placeholders
-for reference.
+The backend uses MariaDB Connector/J 4.0; Hibernate detects the dialect from
+the connected database.
+For Layerbase, set `DB_URL` to the JDBC URL shown in the database dashboard,
+using the assigned database host and port and `sslMode=verify-full`. Include
+`connectTimeout=30000` for databases that may wake from hibernation. Set
+`DB_USERNAME` and `DB_PASSWORD` from the provider's connection details.
+`DB_URL` is required; the application has no insecure local URL fallback.
 
-In PowerShell, set the values in the current terminal session and start Spring
-Boot from that same terminal:
+Spring Boot does not load `.env` files automatically. Use `.env.example` as a
+template, keep actual credentials in the process environment or deployment
+secret settings, and do not commit them.
 
-```powershell
-$env:DB_USERNAME = "your_local_mysql_username"
-$env:DB_PASSWORD = "your_local_mysql_password"
-.\mvnw.cmd spring-boot:run
-```
+## Initialize a new database
 
-Replace the placeholders locally and never commit the real values. The schema
-continues to use `spring.jpa.hibernate.ddl-auto=validate`.
+From the repository root, run `database/production_mariadb_11_8.sql` against
+the selected, empty production database before starting the backend. It creates
+the application tables in foreign-key order using `CREATE TABLE IF NOT EXISTS`.
+It does not drop or alter existing tables; an existing database with a
+different schema must be reviewed and migrated separately.
+
+## Schema validation
+
+Hibernate is configured with `spring.jpa.hibernate.ddl-auto=validate`. It
+checks the database schema at startup and does not create or modify tables.
